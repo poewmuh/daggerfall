@@ -50,6 +50,11 @@ namespace Game.Gameplay.Combat
 		public WeaponPresentation Value;
 	}
 
+	public struct PublishedWeaponPresentation : IComponent
+	{
+		public WeaponPresentationMessage Value;
+	}
+
 	public struct AttackCharging : IComponent
 	{
 		public float Elapsed;

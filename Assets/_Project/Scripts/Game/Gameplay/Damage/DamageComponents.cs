@@ -13,6 +13,12 @@ namespace Game.Gameplay.Damage
 		public Vector3 Direction;
 	}
 
+	public struct DamageTaken : IComponent
+	{
+		public float Amount;
+		public Vector3 Direction;
+	}
+
 	public struct Health : IComponent
 	{
 		public float Current;

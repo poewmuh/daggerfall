@@ -792,6 +792,7 @@ GameObject:
   - component: {fileID: 953733156}
   - component: {fileID: 953733159}
   - component: {fileID: 953733161}
+  - component: {fileID: 953733162}
   m_Layer: 0
   m_Name: TestEnemy
   m_TagString: Untagged
@@ -916,6 +917,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Gameplay.View.Binds.BillboardBind
   _target: {fileID: 132522943}
+--- !u!114 &953733162
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 953733154}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e4e0b1c290ae3546a889c9dc96dce1c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Gameplay.Feedback.Binds.HitFlashBind
+  _renderer: {fileID: 132522944}
+  _flashColor: {r: 1, g: 0.2, b: 0.2, a: 1}
+  _duration: 0.2
 --- !u!1 &989403846
 GameObject:
   m_ObjectHideFlags: 0
@@ -960,7 +976,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 565f63b187664e8eb31a9266d597fc43, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Application.EntryPoints.GameplayEntry
-  _usingOverlays: 02000000
+  _usingOverlays: 0200000003000000
   _playerConfig: {fileID: 11400000, guid: 59d6e7ed4d67f564a8f3a85a9b87cd70, type: 2}
 --- !u!1 &1150855417
 GameObject:

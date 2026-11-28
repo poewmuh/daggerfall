@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Game.Application.GUI.OverlaySystem;
+using R3;
 using UnityEngine;
 using VContainer;
 
@@ -11,6 +12,8 @@ namespace Game.Application.EntryPoints
         
         [Inject] private IOverlaySystem _overlaySystem;
 
+        private readonly CompositeDisposable _overlayLeases = new();
+
         private void Start()
         {
             Initialize();
@@ -20,8 +23,13 @@ namespace Game.Application.EntryPoints
         {
             foreach (var overlayType in _usingOverlays)
             {
-                _overlaySystem.CreateOverlay(overlayType);
+                _overlayLeases.Add(_overlaySystem.CreateOverlay(overlayType));
             }
+        }
+
+        protected virtual void OnDestroy()
+        {
+            _overlayLeases.Dispose();
         }
     }
 }

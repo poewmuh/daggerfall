@@ -7,6 +7,7 @@
 | `Health { Current, Max }` | Здоровье (`HealthTrait`, по умолчанию 100) |
 | `DamageImmunity { Value }` | Флаги `DamageImmunityReason` (`Dash`). Ставится `HealthTrait` |
 | `DamageEvent { Target, Source, Amount, Point, Direction }` | **Сущность-событие**, живёт один кадр |
+| `DamageTaken { Amount, Direction }` | Одноразовый факт «получил урон в этом кадре»: реально снятое здоровье (сумма за кадр). Снимается в cleanup |
 | `Dead` | Состояние «мёртв» |
 | `Died` | Одноразовое событие смерти (снимается в конце кадра) |
 | `DestroyOnDeath` | Реакция: удалить сущность при смерти (`DestroyOnDeathTrait`) |
@@ -20,12 +21,13 @@
 |---|---|---|
 | Update | `DamageImmunitySystem` | Удаляет события урона по целям с ненулевым `DamageImmunity` |
 | Update | `FactionDamageFilterSystem` | Удаляет события урона, если у источника и цели есть фракции и нет враждебности (`Factions.md`) |
-| Update | `DamageApplySystem` | `Health.Current -= Amount` (не ниже 0). Мёртвых и сущности без `Health` пропускает |
+| Update | `DamageApplySystem` | `Health.Current -= Amount` (не ниже 0), ставит или дополняет `DamageTaken`. Мёртвых и сущности без `Health` пропускает |
 | Update | `DeathSystem` | `Current <= 0` → `Dead` + `Died`, флаги `MovementBlockReason.Dead` и `ActionBlockReason.Dead` |
 | Update | `DestroyOnDeathSystem` | `Died` + `DestroyOnDeath` → `DestroySelfRequest` |
 | Update | `PlayerDeathNotifySystem` | `PlayerControlled` + `Died` → `PlayerDiedMessage` |
 | Cleanup | `DamageEventCleanupSystem` | Удаляет сущности `DamageEvent` |
 | Cleanup | `LateComponentCleanupSystem<Died>` | Снимает `Died` |
+| Cleanup | `LateComponentCleanupSystem<DamageTaken>` | Снимает `DamageTaken` |
 
 Смерть игрока: `GameplayEntry` получает `PlayerDiedMessage` и вызывает `ISceneSystem.ReloadGameplay()`.
 
@@ -33,4 +35,4 @@
 
 - Модификаторы урона (броня, резисты, крит) — системы между `FactionDamageFilter` и `DamageApply`, которые меняют `Amount` или удаляют событие.
 - Реакции на смерть — новые трейты по образцу `DestroyOnDeath`. План: `SpawnOnDeathTrait` для лутаемого объекта.
-- Обратная связь при попадании (вспышка спрайта, полоска HP, отбрасывание) — реакции на `DamageEvent` до его очистки.
+- Обратная связь при попадании — реакции на `DamageTaken` (см. `Feedback.md`). Отбрасывание и звук попадания строятся так же.

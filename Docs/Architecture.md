@@ -20,12 +20,12 @@
 1. Сцена `Bootstrap` → `IntroShower` → `ISceneSystem.LoadMainMenu()`.
 2. `MainMenuWindow` → загрузка или создание сейва → `ISceneSystem.LoadGameplay(levelIndex)`. Сцены берутся из `ScenesConfig` по индексу уровня; уровень 0 — `TestGameplay`.
 3. На сцене геймплея `GameplayEntry : SceneEntryPoint` в `Start` вызывает `Initialize`:
-   - создаёт оверлеи сцены (`_usingOverlays`, через `IOverlaySystem`; создание идемпотентно);
+   - берёт оверлеи сцены в аренду (`_usingOverlays`, через `IOverlaySystem`); порядок в списке = порядок отрисовки;
    - `_world = World.Create(); _world.UpdateByUnity = true;`;
    - находит агентов, расставленных на сцене (`FindObjectsByType<AgentAuthoring>`);
    - регистрирует фичи в порядке `GameplayOrder`;
    - подписывается на `PlayerDiedMessage` и вызывает `ISceneSystem.ReloadGameplay()`.
-4. `GameplayEntry.OnDestroy` → `_world.Dispose()`: системы освобождаются, подписки на ввод снимаются, view удаляются.
+4. `GameplayEntry.OnDestroy` → `_world.Dispose()`: системы освобождаются, подписки на ввод снимаются, view удаляются. Затем `SceneEntryPoint.OnDestroy` освобождает аренды оверлеев, и они уничтожаются.
 
 Если запустить `TestGameplay` прямо из редактора, сейва нет. Тогда `ReloadGameplay` грузит уровень 0 и ничего не сохраняет.
 
@@ -46,7 +46,8 @@
 | 500 | Movement | MovementAvailability, MoveDirectionToVelocity | CameraRelativeInput, CameraFacing, FaceMoveDirection | | |
 | 600 | VelocityApply | VelocityToRigidbody | | | |
 | 700 | Combat | | CameraAim, AttackInterrupt, Recovery, Swing, MeleeHit, Charge, Start, WeaponPresentation, cleanup `AttackHit`/`AttackRequest` | | WeaponOwnerDestroy |
-| 800 | Damage | | Immunity, FactionFilter, Apply, Death, DestroyOnDeath, PlayerDeathNotify | | DamageEventCleanup, cleanup `Died` |
+| 800 | Damage | | Immunity, FactionFilter, Apply, Death, DestroyOnDeath, PlayerDeathNotify | | DamageEventCleanup, cleanup `Died`/`DamageTaken` |
+| 900 | Feedback | | PlayerHealthNotify, PlayerDamageNotify | HitFlash | |
 | 10000 | Destroy | | | | DestroyEntities |
 
 Ключевые инварианты:
@@ -65,7 +66,8 @@
 ├─ Faction:    Faction (FactionDefinition)
 ├─ Dash:       DashParameters, [Dashing], [DashCooldown], [DashRequest]
 ├─ Combat:     EquippedWeapon → (оружие), AttackIntent, AimRay, ActionBlockers, [AttackRequest]
-├─ Damage:     Health, DamageImmunity, [Dead], [Died], [DestroyOnDeath]
+├─ Damage:     Health, DamageImmunity, [DamageTaken], [Dead], [Died], [DestroyOnDeath]
+├─ Feedback:   [PublishedHealth] (игрок), [HitFlashView] (bind)
 ├─ Perception: PerceptionParameters, PerceivedTarget
 └─ Navigation: NavAgent, NavPath, [NavDestination], [NavArrived]
 
@@ -94,9 +96,21 @@ DamageEvent (сущность-событие, живёт один кадр)
 
 ## Мост ECS → UI
 
-- `WeaponPresentationSystem` публикует каждый кадр `WeaponPresentationMessage` (фаза, прогресс, заряд, `WeaponPresentation`). Его слушает `WeaponOverlay` на Canvas.
-- `PlayerDeathNotifySystem` публикует `PlayerDiedMessage`. Его слушает `GameplayEntry`, позже — экран смерти.
-- Оверлеи живут в корневом скоупе на Canvas с DontDestroyOnLoad. `OverlaySystem` создаёт оверлей одного типа только один раз. Полноценная привязка жизни оверлея к сцене — в роадмапе.
+Правило: **состояние** публикуется только при изменении, **событие** — один раз в момент события. Последнее опубликованное состояние хранится компонентом на сущности (`PublishedWeaponPresentation`, `PublishedHealth`), поэтому новый мир после перезапуска публикует начальное состояние в первый же кадр.
+
+| Сообщение | Вид | Кто публикует | Кто слушает |
+|---|---|---|---|
+| `WeaponPresentationMessage` | состояние | `WeaponPresentationSystem` | `WeaponOverlay` |
+| `PlayerHealthMessage` | состояние | `PlayerHealthNotifySystem` | `HealthBarView` (HUD) |
+| `PlayerDamagedMessage` | событие | `PlayerDamageNotifySystem` | `DamageVignetteView` (HUD) |
+| `PlayerDiedMessage` | событие | `PlayerDeathNotifySystem` | `GameplayEntry`, позже экран смерти |
+
+### Жизнь оверлеев
+
+- Оверлеи — префабы в Addressables (ключ = имя `OverlayType`), инстанцируются через `IObjectResolver` корневого скоупа (инъекция во всю иерархию) в контейнер `OverlaysGUI` корневого Canvas.
+- `IOverlaySystem.CreateOverlay(type)` возвращает **аренду** (`IDisposable`). `OverlaySystem` считает ссылки: первая аренда создаёт экземпляр, освобождение последней уничтожает его и отпускает ассет. Повторное освобождение аренды безопасно.
+- `SceneEntryPoint` берёт аренды на оверлеи из `_usingOverlays` и освобождает их в `OnDestroy`, поэтому оверлеи живут ровно столько, сколько сцена. После перезапуска создаются новые экземпляры с новыми подписками.
+- Порядок отрисовки задаётся порядком в `_usingOverlays` (порядок соседей в `OverlaysGUI`).
 
 ## Структура папок
 

@@ -1,7 +1,9 @@
+using System;
+
 namespace Game.Application.GUI.OverlaySystem
 {
     public interface IOverlaySystem
     {
-        void CreateOverlay(OverlayType type);
+        IDisposable CreateOverlay(OverlayType type);
     }
 }

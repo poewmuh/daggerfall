@@ -20,6 +20,7 @@ namespace Game.Gameplay.Damage
 			group.AddSystem(new PlayerDeathNotifySystem(playerDiedPublisher));
 			group.AddSystem(new DamageEventCleanupSystem());
 			group.AddSystem(new LateComponentCleanupSystem<Died>());
+			group.AddSystem(new LateComponentCleanupSystem<DamageTaken>());
 
 			return group;
 		}

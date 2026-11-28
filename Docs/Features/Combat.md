@@ -44,7 +44,7 @@
    - Создаёт сущность `DamageEvent`.
 6. `AttackChargeSystem` — копит заряд. Когда `AttackIntent.Held` отпущен — `AttackSwing { Charge }`.
 7. `AttackStartSystem` — по `AttackRequest` владельца при пустых `ActionBlockers` и оружии в покое: `AttackCharging`, если есть `ChargeAttack`, иначе `AttackSwing`.
-8. `WeaponPresentationSystem` — публикует `WeaponPresentationMessage` для экипированного оружия игрока.
+8. `WeaponPresentationSystem` — публикует `WeaponPresentationMessage` для экипированного оружия игрока, только когда сообщение изменилось (кэш — `PublishedWeaponPresentation` на владельце).
 9. `ComponentCleanupSystem<AttackHit>`, `ComponentCleanupSystem<AttackRequest>`.
 10. `WeaponOwnerDestroySystem` (cleanup) — удаляет оружие вместе с владельцем.
 

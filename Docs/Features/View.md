@@ -5,7 +5,8 @@
 - `EntityInitializer` на корне view: `Bind(entity, world)` вызывает `IEntityBind.Bind` у всех дочерних binds, `Unbind()` — `Unbind`.
 - Binds кладут в сущность ссылки на объекты сцены и префаба:
   - `RigidbodyBind` → `RigidbodyComponent`;
-  - `BillboardBind` → `Billboard { Transform }`.
+  - `BillboardBind` → `Billboard { Transform }`;
+  - `HitFlashBind` → `HitFlashView` (см. `Feedback.md`).
 - Правило: значения из ассетов идут через трейты, ссылки на объекты сцены — через binds.
 
 ## Откуда берётся view
@@ -24,6 +25,6 @@
 
 ## Спрайтовые враги
 
-Враг — капсула-коллайдер + Rigidbody (`FreezeRotation`) + дочерний `Sprite` (`SpriteRenderer`) с `BillboardBind`. Логическое направление взгляда (`FacingDirection`) хранится в ECS и визуально пока не отображается.
+Враг — капсула-коллайдер + Rigidbody (`FreezeRotation`) + дочерний `Sprite` (`SpriteRenderer`) с `BillboardBind`, на корне `HitFlashBind`. Логическое направление взгляда (`FacingDirection`) хранится в ECS и визуально пока не отображается.
 
 План — 8-направленные спрайты, как в оригинальном Daggerfall: угол между `FacingDirection` и направлением на камеру выбирает кадр.

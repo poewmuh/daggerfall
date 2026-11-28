@@ -14,6 +14,7 @@ namespace Game.Gameplay
 		public const int VelocityApply = 600;
 		public const int Combat = 700;
 		public const int Damage = 800;
+		public const int Feedback = 900;
 		public const int Destroy = 10000;
 	}
 }

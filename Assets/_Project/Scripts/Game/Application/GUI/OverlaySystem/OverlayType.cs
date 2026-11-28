@@ -4,6 +4,7 @@
     {
         FadeOverlay,
         BlinkOverlay,
-        WeaponOverlay
+        WeaponOverlay,
+        HudOverlay
     }
 }

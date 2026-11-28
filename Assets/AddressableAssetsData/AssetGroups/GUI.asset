@@ -30,6 +30,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 80cb0d9e72e84e945bb806c33539f42c
+    m_Address: HudOverlay
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c8a265ac4472df04eb06b8e97a728d0f
     m_Address: WeaponOverlay
     m_ReadOnly: 0

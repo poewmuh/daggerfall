@@ -15,35 +15,93 @@ namespace Game.Application.GUI.OverlaySystem
         [Inject] private IObjectResolver _objectResolver;
 
         private Transform _overlaysParent;
-        private readonly Dictionary<string, GameObject> _createdOverlays = new();
+        private readonly Dictionary<string, OverlayEntry> _overlays = new();
 
         void IInitializable.Initialize()
         {
             _overlaysParent = _guiSystem.Canvas.CreateContainer("OverlaysGUI");
         }
 
-        void IOverlaySystem.CreateOverlay(OverlayType type)
+        IDisposable IOverlaySystem.CreateOverlay(OverlayType type)
         {
-            CreateOverlay(type.ToString());
+            return Acquire(type.ToString());
         }
 
-        private void CreateOverlay(string overlayKey)
+        private IDisposable Acquire(string key)
         {
-            if (_createdOverlays.TryGetValue(overlayKey, out var existing) && existing)
+            if (!_overlays.TryGetValue(key, out var entry))
+            {
+                var prefab = _assetLoader.LoadImmediate<GameObject>(key);
+                entry = new OverlayEntry(_objectResolver.Instantiate(prefab, _overlaysParent));
+                _overlays[key] = entry;
+            }
+
+            entry.References++;
+            return new OverlayLease(this, key, entry);
+        }
+
+        private void Release(string key, OverlayEntry entry)
+        {
+            if (!_overlays.TryGetValue(key, out var current) || current != entry)
                 return;
 
-            var prefab = _assetLoader.LoadImmediate<GameObject>(overlayKey);
-            _createdOverlays[overlayKey] = _objectResolver.Instantiate(prefab, _overlaysParent);
+            if (--entry.References > 0)
+                return;
+
+            _overlays.Remove(key);
+            DestroyEntry(key, entry);
+        }
+
+        private void DestroyEntry(string key, OverlayEntry entry)
+        {
+            if (entry.Instance)
+                Object.Destroy(entry.Instance);
+
+            _assetLoader.Release(key);
         }
 
         void IDisposable.Dispose()
         {
-            foreach (var assetKey in _createdOverlays.Keys)
+            foreach (var (key, entry) in _overlays)
             {
-                _assetLoader.Release(assetKey);
+                DestroyEntry(key, entry);
             }
 
-            _createdOverlays.Clear();
+            _overlays.Clear();
+        }
+
+        private sealed class OverlayEntry
+        {
+            public readonly GameObject Instance;
+            public int References;
+
+            public OverlayEntry(GameObject instance)
+            {
+                Instance = instance;
+            }
+        }
+
+        private sealed class OverlayLease : IDisposable
+        {
+            private OverlaySystem _owner;
+            private readonly string _key;
+            private readonly OverlayEntry _entry;
+
+            public OverlayLease(OverlaySystem owner, string key, OverlayEntry entry)
+            {
+                _owner = owner;
+                _key = key;
+                _entry = entry;
+            }
+
+            public void Dispose()
+            {
+                if (_owner == null)
+                    return;
+
+                _owner.Release(_key, _entry);
+                _owner = null;
+            }
         }
     }
 }

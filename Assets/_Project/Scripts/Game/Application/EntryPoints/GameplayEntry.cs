@@ -8,6 +8,7 @@ using Game.Gameplay.Agent;
 using Game.Gameplay.Combat;
 using Game.Gameplay.Damage;
 using Game.Gameplay.Dash;
+using Game.Gameplay.Feedback;
 using Game.Gameplay.Destroy;
 using Game.Gameplay.Input;
 using Game.Gameplay.Movement;
@@ -32,6 +33,8 @@ namespace Game.Application.EntryPoints
 	    [Inject] private IPublisher<WeaponPresentationMessage> _weaponPresentationPublisher;
 	    [Inject] private IPublisher<PlayerDiedMessage> _playerDiedPublisher;
 	    [Inject] private ISubscriber<PlayerDiedMessage> _playerDiedSubscriber;
+	    [Inject] private IPublisher<PlayerHealthMessage> _playerHealthPublisher;
+	    [Inject] private IPublisher<PlayerDamagedMessage> _playerDamagedPublisher;
 	    
         [SerializeField] private AgentConfig _playerConfig;
 
@@ -60,6 +63,7 @@ namespace Game.Application.EntryPoints
 	        
 	        _world.AddSystemsGroup(GameplayOrder.Combat, CombatFeature.Create(_world, _camera, _weaponPresentationPublisher));
 	        _world.AddSystemsGroup(GameplayOrder.Damage, DamageFeature.Create(_world, _playerDiedPublisher));
+	        _world.AddSystemsGroup(GameplayOrder.Feedback, FeedbackFeature.Create(_world, _playerHealthPublisher, _playerDamagedPublisher));
 	        
 	        _world.AddSystemsGroup(GameplayOrder.Destroy, DestroyFeature.Create(_world));
 
@@ -71,10 +75,11 @@ namespace Game.Application.EntryPoints
 	        _sceneSystem.ReloadGameplay().Forget();
         }
 
-        private void OnDestroy()
+        protected override void OnDestroy()
         {
 	        _world?.Dispose();
 	        _world = null;
+	        base.OnDestroy();
         }
     }
 }

@@ -19,6 +19,7 @@ namespace Game.Gameplay.Combat.Systems
 		private Stash<AttackCharging> _chargingStash;
 		private Stash<AttackSwing> _swingStash;
 		private Stash<AttackRecovery> _recoveryStash;
+		private Stash<PublishedWeaponPresentation> _publishedStash;
 
 		public World World { get; set; }
 
@@ -41,6 +42,7 @@ namespace Game.Gameplay.Combat.Systems
 			_chargingStash = World.GetStash<AttackCharging>();
 			_swingStash = World.GetStash<AttackSwing>();
 			_recoveryStash = World.GetStash<AttackRecovery>();
+			_publishedStash = World.GetStash<PublishedWeaponPresentation>();
 		}
 
 		void ISystem.OnUpdate(float deltaTime)
@@ -52,7 +54,13 @@ namespace Game.Gameplay.Combat.Systems
 				if (World.IsDisposed(weapon) || !_presentationStash.Has(weapon) || !_timingStash.Has(weapon))
 					continue;
 
-				_publisher.Publish(BuildMessage(weapon));
+				var message = BuildMessage(weapon);
+
+				if (_publishedStash.Has(owner) && _publishedStash.Get(owner).Value.Equals(message))
+					continue;
+
+				_publishedStash.Set(owner, new PublishedWeaponPresentation { Value = message });
+				_publisher.Publish(message);
 			}
 		}
 
