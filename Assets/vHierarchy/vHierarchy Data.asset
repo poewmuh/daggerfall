@@ -20,6 +20,7 @@ MonoBehaviour:
     - f3e1bee5b744ad746916cc1e0940b898
     - 0aeee783a2a9b6a47b4bfbb09572f571
     - bc2d416e77de5174d81a55aec1eac51f
+    - fdc9b73c61991924daa1572dc029bcda
     values:
     - goDatas_byGlobalId:
         keys:
@@ -135,6 +136,44 @@ MonoBehaviour:
         - globalObjectIdString: GlobalObjectId_V1-2-bc2d416e77de5174d81a55aec1eac51f-306911898-0
         - globalObjectIdString: GlobalObjectId_V1-2-bc2d416e77de5174d81a55aec1eac51f-1552066805-0
         - globalObjectIdString: GlobalObjectId_V1-2-bc2d416e77de5174d81a55aec1eac51f-1150855417-0
+        values:
+        - colorIndex: 2
+          iconNameOrGuid: 
+          isIconRecursive: 0
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: Canvas Icon
+          isIconRecursive: 0
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: VerticalLayoutGroup Icon
+          isIconRecursive: 0
+          isColorRecursive: 0
+        - colorIndex: 1
+          iconNameOrGuid: Image Icon
+          isIconRecursive: 0
+          isColorRecursive: 0
+        - colorIndex: 3
+          iconNameOrGuid: 
+          isIconRecursive: 0
+          isColorRecursive: 0
+        - colorIndex: 4
+          iconNameOrGuid: 
+          isIconRecursive: 0
+          isColorRecursive: 0
+        - colorIndex: 5
+          iconNameOrGuid: 
+          isIconRecursive: 0
+          isColorRecursive: 0
+    - goDatas_byGlobalId:
+        keys:
+        - globalObjectIdString: GlobalObjectId_V1-2-fdc9b73c61991924daa1572dc029bcda-1693451461-0
+        - globalObjectIdString: GlobalObjectId_V1-2-fdc9b73c61991924daa1572dc029bcda-1017435335-0
+        - globalObjectIdString: GlobalObjectId_V1-2-fdc9b73c61991924daa1572dc029bcda-1407847224-0
+        - globalObjectIdString: GlobalObjectId_V1-2-fdc9b73c61991924daa1572dc029bcda-1310973938-0
+        - globalObjectIdString: GlobalObjectId_V1-2-fdc9b73c61991924daa1572dc029bcda-306911898-0
+        - globalObjectIdString: GlobalObjectId_V1-2-fdc9b73c61991924daa1572dc029bcda-1552066805-0
+        - globalObjectIdString: GlobalObjectId_V1-2-fdc9b73c61991924daa1572dc029bcda-1150855417-0
         values:
         - colorIndex: 2
           iconNameOrGuid: 
