@@ -20,6 +20,7 @@ MonoBehaviour:
   - rid: 1004
   - rid: 1005
   - rid: 6860114204804513889
+  - rid: 6434801986543026290
   references:
     version: 2
     RefIds:
@@ -50,6 +51,17 @@ MonoBehaviour:
       type: {class: HealthTrait, ns: Game.Gameplay.Damage, asm: Assembly-CSharp}
       data:
         _maxHealth: 100
+    - rid: 6434801986543026290
+      type: {class: GroundingTrait, ns: Game.Gameplay.Grounding, asm: Assembly-CSharp}
+      data:
+        _probeRadius: 0.25
+        _stepHeight: 0.35
+        _snapDistance: 0.5
+        _maxSlope: 50
+        _smoothTime: 0.04
+        _mask:
+          serializedVersion: 2
+          m_Bits: 4294967227
     - rid: 6860114204804513889
       type: {class: FactionTrait, ns: Game.Gameplay.Factions, asm: Assembly-CSharp}
       data:

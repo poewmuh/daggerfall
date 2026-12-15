@@ -40,6 +40,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d788af9ef708a7f4cbe7f68b0b493745
+    m_Address: SubtitleOverlay
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f57077ae593f9e04082baa9f130833ff
     m_Address: MainMenuWindow
     m_ReadOnly: 0

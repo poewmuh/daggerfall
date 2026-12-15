@@ -19,7 +19,7 @@
 
 1. Сцена `Bootstrap` → `IntroShower` → `ISceneSystem.LoadMainMenu()`.
 2. `MainMenuWindow` → загрузка или создание сейва → `ISceneSystem.LoadGameplay(levelIndex)`. Сцены берутся из `ScenesConfig` по индексу уровня; уровень 0 — `TestGameplay`.
-3. На сцене геймплея `GameplayEntry : SceneEntryPoint` в `Start` вызывает `Initialize`:
+3. На сцене геймплея `GameplayEntry : SceneEntryPoint` в `Start` ждёт `ISceneSystem.WaitUntilLoaded` (основная и дополнительные сцены уровня) и вызывает `Initialize`:
    - берёт оверлеи сцены в аренду (`_usingOverlays`, через `IOverlaySystem`); порядок в списке = порядок отрисовки;
    - `_world = World.Create(); _world.UpdateByUnity = true;`;
    - находит агентов, расставленных на сцене (`FindObjectsByType<AgentAuthoring>`);
@@ -44,14 +44,18 @@
 | 300 | VelocityReset | ResetVelocity | | | |
 | 400 | Dash | Cooldown, Start, Velocity, End, cleanup `DashRequest` | | | |
 | 500 | Movement | MovementAvailability, MoveDirectionToVelocity | CameraRelativeInput, CameraFacing, FaceMoveDirection | | |
-| 600 | VelocityApply | VelocityToRigidbody | | | |
+| 550 | Grounding | GroundProbe, GroundedVelocity | | | |
+| 600 | VelocityApply | FallVelocity, VelocityToRigidbody | | | |
 | 700 | Combat | | CameraAim, AttackInterrupt, Recovery, Swing, MeleeHit, Charge, Start, WeaponPresentation, cleanup `AttackHit`/`AttackRequest` | | WeaponOwnerDestroy |
+| 750 | Interaction | | Reveal, Focus, Interact, cleanup `InteractRequest` | Marker | cleanup `Interacted` |
+| 755 | Objectives | | BonfireIgnite, BonfireObjective, LevelExit | | |
+| 760 | Mechanisms | | Lever, SecretButton, ActivationConditions, двери, cleanup запросов двери, SecretWall, PoseMotion | | |
 | 800 | Damage | | Immunity, FactionFilter, Apply, Death, DestroyOnDeath, PlayerDeathNotify | | DamageEventCleanup, cleanup `Died`/`DamageTaken` |
 | 900 | Feedback | | PlayerHealthNotify, PlayerDamageNotify | HitFlash | |
 | 10000 | Destroy | | | | DestroyEntities |
 
 Ключевые инварианты:
-- Конвейер скорости: Reset (300) → источники скорости (Dash 400, Movement 500) → Apply (600). Новый источник скорости (отбрасывание, рывок) — отдельная группа между 300 и 600.
+- Конвейер скорости: Reset (300) → источники скорости (Dash 400, Movement 500) → вертикаль от земли (Grounding 550) → Apply (600). Новый источник скорости (отбрасывание, рывок) — отдельная группа между 300 и 600.
 - `DashStart` идёт до `MovementAvailability`, иначе в первый тик даша примешается обычное движение.
 - Восприятие → ИИ → навигация идут в Update до Movement. `MoveDirection`, записанный в Update, читается в следующем fixed-тике.
 - Удаление сущностей: `DestroySelfRequest` → DestroyView (100) → удаление детей (220, 700) → DestroyEntities (10000). Всё в cleanup-фазе того же кадра.
@@ -92,6 +96,7 @@ DamageEvent (сущность-событие, живёт один кадр)
 - `world.CreateAgent(config, position)` (`AgentFactory`) создаёт сущность, ставит `Position` и устанавливает трейты.
 - Игрок создаётся из `GameplayEntry._playerConfig` (`AgentSpawnInitializer`, пока в `Vector3.zero`).
 - Агенты, расставленные на сцене, — это GameObject с `AgentAuthoring` (ссылка на `AgentConfig`) и `EntityInitializer`. `SceneAgentSpawnInitializer` создаёт им сущности и привязывает существующий GameObject как view.
+- Интерактивные объекты на сцене — GameObject с `SceneEntityAuthoring` и `EntityInitializer`. `SceneEntitySpawnInitializer` создаёт им сущности, все данные приходят из binds.
 - Агенты из префабов: `ViewTrait` кладёт `AssetPath`, `CreateViewSystem` инстанцирует префаб через Addressables.
 
 ## Мост ECS → UI
@@ -103,6 +108,9 @@ DamageEvent (сущность-событие, живёт один кадр)
 | `WeaponPresentationMessage` | состояние | `WeaponPresentationSystem` | `WeaponOverlay` |
 | `PlayerHealthMessage` | состояние | `PlayerHealthNotifySystem` | `HealthBarView` (HUD) |
 | `PlayerDamagedMessage` | событие | `PlayerDamageNotifySystem` | `DamageVignetteView` (HUD) |
+| `BonfireProgressMessage` | состояние | `BonfireObjectiveSystem` | `BonfireCounterView` (HUD) |
+| `LevelCompletedMessage` | событие | `LevelExitSystem` | `GameplayEntry` |
+| `SubtitleMessage` | событие | `DoorLockedNotifySystem` | `SubtitleOverlay` |
 | `PlayerDiedMessage` | событие | `PlayerDeathNotifySystem` | `GameplayEntry`, позже экран смерти |
 
 ### Жизнь оверлеев

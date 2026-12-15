@@ -32,4 +32,9 @@ MonoBehaviour:
       m_SubObjectType: 
       m_SubObjectGUID: 
       m_EditorAssetChanged: 0
-    <AdditionalSceneReference>k__BackingField: []
+    <AdditionalSceneReference>k__BackingField:
+    - m_AssetGUID: fdc9b73c61991924daa1572dc029bcda
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0

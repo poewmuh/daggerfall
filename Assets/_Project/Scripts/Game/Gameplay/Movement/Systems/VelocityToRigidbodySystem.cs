@@ -1,6 +1,5 @@
-﻿using System;
+using System;
 using Scellecs.Morpeh;
-using UnityEngine;
 
 namespace Game.Gameplay.Movement.Systems
 {
@@ -30,10 +29,7 @@ namespace Game.Gameplay.Movement.Systems
 				ref var rigidbody = ref _rigidbodyStash.Get(moveEntity);
 				ref var velocity = ref _velocityStash.Get(moveEntity);
 
-				rigidbody.Value.linearVelocity = new Vector3(
-					velocity.Value.x, 
-					rigidbody.Value.linearVelocity.y, 
-					velocity.Value.z);
+				rigidbody.Value.linearVelocity = velocity.Value;
 			}
 		}
 		

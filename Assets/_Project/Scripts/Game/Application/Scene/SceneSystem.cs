@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using Cysharp.Threading.Tasks;
 using Game.Application.Asset;
 using Game.Application.GUI.LoadingSystem;
@@ -21,6 +22,7 @@ namespace Game.Application.Scene
         [Inject] private IPublisher<LoadingEventMessage> _loadingMessagePub;
         
         private readonly List<ISceneAssetHandle> _activeHandles = new();
+        private bool _isLoadingLevel;
 
         async UniTask ISceneSystem.LoadMainMenu()
         {
@@ -48,15 +50,7 @@ namespace Game.Application.Scene
                 return isLoaded.CurrentValue ? 1f : progress / totalScenes;
             }));
             
-            await LoadAndTrack(data.MainSceneReference, LoadSceneMode.Single);
-        
-            if (additionalScenes.Length > 0)
-            {
-                var tasks = additionalScenes
-                    .Select(scene => LoadAndTrack(scene, LoadSceneMode.Additive));
-            
-                await UniTask.WhenAll(tasks);
-            }
+            await LoadLevelScenes(data.MainSceneReference, additionalScenes);
 
             if (hasSave)
                 _gameSaveMediator.Save();
@@ -65,6 +59,13 @@ namespace Game.Application.Scene
             isLoaded.Value = true;
         }
         
+        UniTask ISceneSystem.WaitUntilLoaded(CancellationToken cancellationToken)
+        {
+            return _isLoadingLevel
+                ? UniTask.WaitWhile(() => _isLoadingLevel, cancellationToken: cancellationToken)
+                : UniTask.CompletedTask;
+        }
+
         UniTask ISceneSystem.ReloadGameplay()
         {
             var level = _gameSaveMediator.GameSaveData != null
@@ -91,6 +92,21 @@ namespace Game.Application.Scene
             _assetLoader.Release(key);
         }
         
+        private async UniTask LoadLevelScenes(AssetReference mainScene, AssetReference[] additionalScenes)
+        {
+            _isLoadingLevel = true;
+
+            try
+            {
+                await LoadAndTrack(mainScene, LoadSceneMode.Single);
+                await UniTask.WhenAll(additionalScenes.Select(scene => LoadAndTrack(scene, LoadSceneMode.Additive)));
+            }
+            finally
+            {
+                _isLoadingLevel = false;
+            }
+        }
+
         private async UniTask LoadAndTrack(AssetReference scene, LoadSceneMode mode)
         {
             var handle = _assetLoader.GetSceneHandle(scene.AssetGUID);

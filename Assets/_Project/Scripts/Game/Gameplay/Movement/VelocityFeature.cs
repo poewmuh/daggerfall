@@ -18,6 +18,7 @@ namespace Game.Gameplay.Movement
 		{
 			var group = world.CreateSystemsGroup();
 
+			group.AddSystem(new FallVelocitySystem());
 			group.AddSystem(new VelocityToRigidbodySystem());
 
 			return group;

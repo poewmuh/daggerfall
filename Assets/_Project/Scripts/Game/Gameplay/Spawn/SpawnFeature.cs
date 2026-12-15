@@ -8,12 +8,18 @@ namespace Game.Gameplay.Spawn
 {
 	public static class SpawnFeature
 	{
-		public static SystemsGroup Create(World world, AgentConfig playerConfig, Vector3 playerPosition, IReadOnlyList<AgentAuthoring> sceneAgents)
+		public static SystemsGroup Create(
+			World world,
+			AgentConfig playerConfig,
+			Vector3 playerPosition,
+			IReadOnlyList<AgentAuthoring> sceneAgents,
+			IReadOnlyList<SceneEntityAuthoring> sceneEntities)
 		{
 			var group = world.CreateSystemsGroup();
 
 			group.AddInitializer(new AgentSpawnInitializer(playerConfig, playerPosition));
 			group.AddInitializer(new SceneAgentSpawnInitializer(sceneAgents));
+			group.AddInitializer(new SceneEntitySpawnInitializer(sceneEntities));
 
 			return group;
 		}

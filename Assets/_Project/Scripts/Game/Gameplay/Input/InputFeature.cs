@@ -13,6 +13,7 @@ namespace Game.Gameplay.Input
 			group.AddInitializer(new MoveInputApplyInitializer(inputSystem));
 			group.AddInitializer(new DashInputApplyInitializer(inputSystem));
 			group.AddInitializer(new AttackInputApplyInitializer(inputSystem));
+			group.AddInitializer(new InteractInputApplyInitializer(inputSystem));
 
 			return group;
 		}

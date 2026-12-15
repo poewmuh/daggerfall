@@ -1,5 +1,7 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
 using Game.Application.GUI.OverlaySystem;
+using Game.Application.Scene;
 using R3;
 using UnityEngine;
 using VContainer;
@@ -11,11 +13,13 @@ namespace Game.Application.EntryPoints
         [SerializeField] private List<OverlayType> _usingOverlays;
         
         [Inject] private IOverlaySystem _overlaySystem;
+        [Inject] protected ISceneSystem _sceneSystem;
 
         private readonly CompositeDisposable _overlayLeases = new();
 
-        private void Start()
+        private async UniTaskVoid Start()
         {
+            await _sceneSystem.WaitUntilLoaded(destroyCancellationToken);
             Initialize();
         }
 

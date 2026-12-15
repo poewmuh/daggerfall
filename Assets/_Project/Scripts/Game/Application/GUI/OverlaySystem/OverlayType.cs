@@ -1,10 +1,11 @@
-﻿namespace Game.Application.GUI.OverlaySystem
+namespace Game.Application.GUI.OverlaySystem
 {
     public enum OverlayType
     {
         FadeOverlay,
         BlinkOverlay,
         WeaponOverlay,
-        HudOverlay
+        HudOverlay,
+        SubtitleOverlay
     }
 }
