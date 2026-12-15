@@ -35,11 +35,11 @@ MonoBehaviour:
     - rid: 1002
       type: {class: MovementTrait, ns: Game.Gameplay.Movement, asm: Assembly-CSharp}
       data:
-        _moveSpeed: 4.2
+        _moveSpeed: 3
     - rid: 1003
       type: {class: DashTrait, ns: Game.Gameplay.Dash, asm: Assembly-CSharp}
       data:
-        _distance: 4
+        _distance: 2
         _duration: 0.2
         _cooldown: 1
         _fallbackDirection: 0
