@@ -165,6 +165,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Application.EntryPoints.GameplayEntry
   _usingOverlays: 0300000004000000
   _playerConfig: {fileID: 11400000, guid: 59d6e7ed4d67f564a8f3a85a9b87cd70, type: 2}
+  _ambient: {fileID: 11400000, guid: e75f381a3284cdc4a8dc7923218f6000, type: 2}
 --- !u!1 &1096306487
 GameObject:
   m_ObjectHideFlags: 0

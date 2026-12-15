@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 7857345728017560252}
   - component: {fileID: 2960918539896371434}
   - component: {fileID: 5289073517088765269}
+  - component: {fileID: 3990925222793380462}
   m_Layer: 0
   m_Name: DOOR
   m_TagString: Untagged
@@ -211,6 +212,21 @@ MonoBehaviour:
   references:
     version: 2
     RefIds: []
+--- !u!114 &3990925222793380462
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2983848717754710198}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a08dcb2f12f54743b381e4a81404077, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Gameplay.Mechanisms.Binds.DoorSoundsBind
+  _open: {fileID: 11400000, guid: 9063e2cf955078040b0c3d82c159e2b0, type: 2}
+  _close: {fileID: 11400000, guid: 853d5b7e78dec32439eef3c21f5a01a2, type: 2}
+  _locked: {fileID: 11400000, guid: 41f313f10836d904699c15c2b7dd2d84, type: 2}
 --- !u!1001 &135451324126793886
 PrefabInstance:
   m_ObjectHideFlags: 0

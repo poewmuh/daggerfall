@@ -52,6 +52,7 @@
 | 760 | Mechanisms | | Lever, SecretButton, ActivationConditions, двери, cleanup запросов двери, SecretWall, PoseMotion | | |
 | 800 | Damage | | Immunity, FactionFilter, Apply, Death, DestroyOnDeath, PlayerDeathNotify | | DamageEventCleanup, cleanup `Died`/`DamageTaken` |
 | 900 | Feedback | | PlayerHealthNotify, PlayerDamageNotify | HitFlash | |
+| 910 | Footsteps | | Footstep | | |
 | 10000 | Destroy | | | | DestroyEntities |
 
 Ключевые инварианты:

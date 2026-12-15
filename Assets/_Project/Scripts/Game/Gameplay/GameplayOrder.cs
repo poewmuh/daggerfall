@@ -19,6 +19,7 @@ namespace Game.Gameplay
 		public const int Mechanisms = 760;
 		public const int Damage = 800;
 		public const int Feedback = 900;
+		public const int Footsteps = 910;
 		public const int Destroy = 10000;
 	}
 }

@@ -21,6 +21,7 @@ MonoBehaviour:
   - rid: 1005
   - rid: 6860114204804513889
   - rid: 6434801986543026290
+  - rid: 6434801986543026308
   references:
     version: 2
     RefIds:
@@ -34,7 +35,7 @@ MonoBehaviour:
     - rid: 1002
       type: {class: MovementTrait, ns: Game.Gameplay.Movement, asm: Assembly-CSharp}
       data:
-        _moveSpeed: 5
+        _moveSpeed: 4.2
     - rid: 1003
       type: {class: DashTrait, ns: Game.Gameplay.Dash, asm: Assembly-CSharp}
       data:
@@ -62,6 +63,11 @@ MonoBehaviour:
         _mask:
           serializedVersion: 2
           m_Bits: 4294967227
+    - rid: 6434801986543026308
+      type: {class: FootstepsTrait, ns: Game.Gameplay.Footsteps, asm: Assembly-CSharp}
+      data:
+        _sound: {fileID: 11400000, guid: 3213b9227e65c2b4981909fc35176c2a, type: 2}
+        _stepDistance: 1.5
     - rid: 6860114204804513889
       type: {class: FactionTrait, ns: Game.Gameplay.Factions, asm: Assembly-CSharp}
       data:
