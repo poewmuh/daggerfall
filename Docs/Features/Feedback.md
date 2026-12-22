@@ -1,6 +1,6 @@
-# Обратная связь при попадании
+# Обратная связь и анимация агентов
 
-Всё строится на одноразовом факте `DamageTaken { Amount, Direction }`, который ставит `DamageApplySystem` (`Damage.md`). В нём реально снятое здоровье после неуязвимости и фракций.
+Реакции на попадание используют одноразовый факт `DamageTaken { Amount, Direction }`, который ставит `DamageApplySystem` (`Damage.md`). В нём реально снятое здоровье после неуязвимости и фракций.
 
 ## Группа Feedback (900)
 
@@ -8,9 +8,24 @@
 |---|---|---|
 | Update | `PlayerHealthNotifySystem` | `PlayerControlled` + `Health`: публикует `PlayerHealthMessage { Current, Max }`, когда значение отличается от `PublishedHealth` |
 | Update | `PlayerDamageNotifySystem` | `PlayerControlled` + `DamageTaken`: публикует `PlayerDamagedMessage { Amount, NormalizedAmount }` (доля от `Max`) |
+| Update | `DeathPresentationSystem` | По `Died` запускает падение и снимает `AgentAnimationView` до следующих систем |
+| Update | `ModelFacingSystem` | Поворачивает дочернюю модель по `FacingDirection` |
+| Update | `AgentAnimationSystem` | Выбирает позу по горизонтальной скорости и замаху оружия |
 | Late | `HitFlashSystem` | `HitFlashView`: при `DamageTaken` перезапускает таймер, затем красит `SpriteRenderer.color` от `FlashColor` к `BaseColor` |
 
 `HitFlashSystem` — late-система: `DamageTaken` появляется в Update группы Damage (800), а группа View (100) идёт раньше.
+
+## Анимация 3D-агента
+
+1. Создай `_Project/Gameplay/Agent Animation Config`. Укажи контроллер, полные пути четырёх состояний первого слоя и имя float-параметра для Motion Time атаки. Переходы выполняют системы Feedback.
+2. В `AgentConfig` добавь `AgentAnimationTrait` и назначь конфиг. При создании агента трейт запишет в `AgentAnimationParameters` контроллер, хеши и настройки переходов и поворота.
+3. На корне поставь `AgentAnimationBind`, укажи Animator прямого потомка с выключенным root motion. Bind назначит контроллер, проверит наличие состояний и тип параметра и передаст ссылку через `AgentAnimationView`.
+
+У `SkeletConfig` назначен `Configs/Gameplay/SkeletAnimationConfig.asset`. Смешивание занимает 0,1 с. `Turn Degrees Per Second` равен 0 для мгновенного поворота. Положительное значение ограничивает угловую скорость модели в градусах за секунду. Восприятие и луч удара от этого не меняются. Изменения конфига применяются при следующем создании агента.
+
+- `Idle` и `Walk` зациклены. Выбор зависит от горизонтальной составляющей `Velocity`.
+- `Attack` имеет приоритет при `AttackSwing` экипированного оружия. Motion Time читает float `AttackProgress`. Значение даёт `AttackSwing.GetProgress`, общий для урона, модели и оверлея оружия.
+- `Death` по `Died` прерывает любую позу. При `DestroySelfRequest` система отделяет модель с сохранением мировой позы до очистки корня. Снимает `AgentAnimationView`, дальше незакольцованный клип доигрывает самостоятельно.
 
 ## Вспышка спрайта
 

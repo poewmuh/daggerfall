@@ -29,6 +29,8 @@
 | Cleanup | `LateComponentCleanupSystem<Died>` | Снимает `Died` |
 | Cleanup | `LateComponentCleanupSystem<DamageTaken>` | Снимает `DamageTaken` |
 
+Скелет сохраняет `DestroyOnDeathTrait`. Между `DestroyOnDeathSystem` и cleanup система `DeathPresentationSystem` отделяет дочернюю модель и запускает падение. Корень с капсулой, агент, оружие и действия ИИ удаляются в том же кадре. Лежащая модель не блокирует движение и удары.
+
 Смерть игрока: `GameplayEntry` получает `PlayerDiedMessage` и вызывает `ISceneSystem.ReloadGameplay()`.
 
 ## Точки расширения

@@ -51,7 +51,7 @@
 | 755 | Objectives | | BonfireIgnite, BonfireObjective, LevelExit | | |
 | 760 | Mechanisms | | Lever, SecretButton, ActivationConditions, двери, cleanup запросов двери, SecretWall, PoseMotion | | |
 | 800 | Damage | | Immunity, FactionFilter, Apply, Death, DestroyOnDeath, PlayerDeathNotify | | DamageEventCleanup, cleanup `Died`/`DamageTaken` |
-| 900 | Feedback | | PlayerHealthNotify, PlayerDamageNotify | HitFlash | |
+| 900 | Feedback | | PlayerHealthNotify, PlayerDamageNotify, DeathPresentation, ModelFacing, AgentAnimation | HitFlash | |
 | 910 | Footsteps | | Footstep | | |
 | 10000 | Destroy | | | | DestroyEntities |
 
@@ -72,7 +72,7 @@
 ├─ Dash:       DashParameters, [Dashing], [DashCooldown], [DashRequest]
 ├─ Combat:     EquippedWeapon → (оружие), AttackIntent, AimRay, ActionBlockers, [AttackRequest]
 ├─ Damage:     Health, DamageImmunity, [DamageTaken], [Dead], [Died], [DestroyOnDeath]
-├─ Feedback:   [PublishedHealth] (игрок), [HitFlashView] (bind)
+├─ Feedback:   [PublishedHealth] (игрок), [HitFlashView] или [AgentAnimationParameters + AgentAnimationView]
 ├─ Perception: PerceptionParameters, PerceivedTarget
 └─ Navigation: NavAgent, NavPath, [NavDestination], [NavArrived]
 
@@ -129,7 +129,7 @@ Assets/_Project/
   Configs/System/          ScenesConfig
   Prefabs/Gameplay/Actors/ PlayerAvatar (Rigidbody, капсула, CinemachineCamera на оси капсулы)
   Prefabs/GUI/Overlays/    оверлеи (Addressables-ключ = имя OverlayType)
-  Scenes/                  Bootstrap, MainMenu, TestGameplay (NavMeshSurface, TestEnemy)
+  Scenes/                  Bootstrap, MainMenu, TestGameplay (NavMeshSurface, Skeleton), TestGameplay_LevelArt
   Scripts/Game/Application
   Scripts/Game/Gameplay/<Feature>
   Scripts/Game/Overlays, Windows

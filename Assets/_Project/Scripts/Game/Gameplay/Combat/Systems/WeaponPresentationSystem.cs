@@ -78,7 +78,7 @@ namespace Game.Gameplay.Combat.Systems
 			if (_swingStash.Has(weapon))
 			{
 				ref var swing = ref _swingStash.Get(weapon);
-				var progress = Mathf.Clamp01(swing.Elapsed / timing.SwingDuration);
+				var progress = swing.GetProgress(timing);
 				return new WeaponPresentationMessage(presentation, WeaponActionPhase.Swing, progress, swing.Charge);
 			}
 

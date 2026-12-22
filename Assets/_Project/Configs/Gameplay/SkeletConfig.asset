@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c89e8db902754b778df031db28a63598, type: 3}
-  m_Name: TestEnemyConfig
+  m_Name: SkeletConfig
   m_EditorClassIdentifier: Assembly-CSharp::Game.Gameplay.Agent.AgentConfig
   _traits:
   - rid: 3000
@@ -24,6 +24,8 @@ MonoBehaviour:
   - rid: 6860114204804513890
   - rid: 6860114204804513891
   - rid: 6860114204804513892
+  - rid: 6434801986543026290
+  - rid: 6434802147952427225
   references:
     version: 2
     RefIds:
@@ -31,6 +33,21 @@ MonoBehaviour:
       type: {class: HealthTrait, ns: Game.Gameplay.Damage, asm: Assembly-CSharp}
       data:
         _maxHealth: 30
+    - rid: 6434801986543026290
+      type: {class: GroundingTrait, ns: Game.Gameplay.Grounding, asm: Assembly-CSharp}
+      data:
+        _probeRadius: 0.25
+        _stepHeight: 0.35
+        _snapDistance: 0.5
+        _maxSlope: 50
+        _smoothTime: 0.04
+        _mask:
+          serializedVersion: 2
+          m_Bits: 4294967099
+    - rid: 6434802147952427225
+      type: {class: AgentAnimationTrait, ns: Game.Gameplay.Feedback, asm: Assembly-CSharp}
+      data:
+        _config: {fileID: 11400000, guid: bcd33f4baad101f44b764237a80563f5, type: 2}
     - rid: 6860113799282688001
       type: {class: ConstantConsideration, ns: Game.Gameplay.AI, asm: Assembly-CSharp}
       data:
@@ -42,7 +59,7 @@ MonoBehaviour:
     - rid: 6860114204804513891
       type: {class: WeaponHolderTrait, ns: Game.Gameplay.Combat.Traits, asm: Assembly-CSharp}
       data:
-        _startingWeapon: {fileID: 11400000, guid: f6922a3db2d56674ab2c682ab8b44ff7, type: 2}
+        _startingWeapon: {fileID: 11400000, guid: 85e37251993e4bcdbaf7851d95116967, type: 2}
     - rid: 6860114204804513892
       type: {class: AttackTrait, ns: Game.Gameplay.AI.Actions.Attack, asm: Assembly-CSharp}
       data:
@@ -72,7 +89,7 @@ MonoBehaviour:
             inWeight: 0
             outWeight: 0
           - serializedVersion: 3
-            time: 1.5
+            time: 1.25
             value: 1
             inSlope: 0
             outSlope: 0
@@ -81,7 +98,7 @@ MonoBehaviour:
             inWeight: 0
             outWeight: 0
           - serializedVersion: 3
-            time: 1.8
+            time: 1.5
             value: 0
             inSlope: 0
             outSlope: 0
@@ -95,20 +112,20 @@ MonoBehaviour:
     - rid: 8612112201576349961
       type: {class: MovementTrait, ns: Game.Gameplay.Movement, asm: Assembly-CSharp}
       data:
-        _moveSpeed: 3.5
+        _moveSpeed: 1
     - rid: 8612112201576349964
       type: {class: PerceptionTrait, ns: Game.Gameplay.Perception, asm: Assembly-CSharp}
       data:
-        _range: 12
+        _range: 8
         _proximityRadius: 1.5
         _fieldOfView: 120
-        _eyeHeight: 0.6
+        _eyeHeight: 1.32
         _targetHeight: 1
         _memoryDuration: 5
         _interval: 0.2
         _obstacleMask:
           serializedVersion: 2
-          m_Bits: 4294967227
+          m_Bits: 4294967177
     - rid: 8612112201576349965
       type: {class: NavAgentTrait, ns: Game.Gameplay.Navigation, asm: Assembly-CSharp}
       data:
@@ -125,7 +142,7 @@ MonoBehaviour:
         _weight: 1
         _considerations:
         - rid: 6860113799282688001
-        _radius: 5
+        _radius: 2.5
         _waitMin: 1
         _waitMax: 3
         _maxTravelTime: 8
@@ -137,7 +154,7 @@ MonoBehaviour:
         _considerations:
         - rid: 8612112201576349970
         - rid: 8612112201576349971
-        _stoppingDistance: 1.2
+        _stoppingDistance: 1.05
         _lastKnownStoppingDistance: 0.5
     - rid: 8612112201576349970
       type: {class: HasTargetConsideration, ns: Game.Gameplay.AI, asm: Assembly-CSharp}

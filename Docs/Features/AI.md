@@ -71,6 +71,6 @@
 3. Добавить исполнитель в `AiFeature` после `AiSelectionSystem`.
 4. Если нужен новый вход — поле в `AiContext`, заполнение в `AiContextSystem` и новое соображение.
 
-## Конфиг тестового врага
+## Конфиг скелета
 
-`TestEnemyConfig`: `HealthTrait` 30, `MovementTrait` 3.5 (медленнее игрока — 5), `PerceptionTrait`, `NavAgentTrait`, `AiBrainTrait`, `WanderTrait`, `ChaseTrait`, `AttackTrait`, `DestroyOnDeathTrait`, `FactionTrait` (`Monsters`), `WeaponHolderTrait` (`TestEnemyWeapon`).
+`SkeletConfig` использует те же Wander, Chase и Attack. У скелета 30 HP, скорость 1 м/с, дальность обзора 8 м, радиус блуждания 2,5 м, высота глаз 1,32 м. Chase останавливается в 1,05 м от видимой цели. Оценка Attack спадает с 1,25 до 1,5 м. Оружие — `SkeletTorch`. Шаг на ступени даёт `GroundingTrait`, маска пробы исключает слои Enemy, Player и Ignore Raycast.

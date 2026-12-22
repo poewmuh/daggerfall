@@ -65,6 +65,11 @@ namespace Game.Gameplay.Combat
 		public float Elapsed;
 		public float Charge;
 		public bool HitResolved;
+
+		public readonly float GetProgress(in AttackTiming timing)
+		{
+			return Mathf.Clamp01(Elapsed / timing.SwingDuration);
+		}
 	}
 
 	public struct AttackRecovery : IComponent

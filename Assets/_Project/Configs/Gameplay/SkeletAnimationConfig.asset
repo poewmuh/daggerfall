@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96e30ec3abb6b8b459496a00d23342a1, type: 3}
+  m_Name: SkeletAnimationConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Gameplay.Feedback.AgentAnimationConfig
+  _controller: {fileID: 9100000, guid: ae1d96375cda4fe48ad74ef6032e4f82, type: 2}
+  _blendDuration: 0.1
+  _turnDegreesPerSecond: 0
+  _idleState: Base Layer.Idle
+  _walkState: Base Layer.Walk
+  _attackState: Base Layer.Attack
+  _deathState: Base Layer.Death
+  _attackProgressParameter: AttackProgress

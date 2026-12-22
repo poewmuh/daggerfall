@@ -40,7 +40,7 @@ namespace Game.Gameplay.Combat.Systems
 				ref var timing = ref _timingStash.Get(entity);
 
 				swing.Elapsed += deltaTime;
-				var progress = Mathf.Clamp01(swing.Elapsed / timing.SwingDuration);
+				var progress = swing.GetProgress(timing);
 
 				if (!swing.HitResolved && progress >= timing.HitTime)
 				{
