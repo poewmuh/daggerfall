@@ -16,7 +16,7 @@ E на костре → BonfireIgniteSystem → Activated у костра
 ## Объекты
 
 - `BONFIRE` — вариант `BRAIZER`: огонь выключен, запечённого света нет, зажжённый светит сам (`FireLight`, с тенями). Горящая декорация — по-прежнему `BRAIZER`.
-- `BonfireObjective` — одна на уровень. Считает все `BONFIRE`, привязывать их вручную не нужно.
+- `BonfireObjective` — одна на уровень. Считает все `BONFIRE`, привязывать их вручную не нужно. В `TestGameplay_LevelArt` шесть костров, включая один за подъёмным мостом в `BRIDGE_HALL` (см. [механизмы](Interaction.md)).
 - `LevelExit` — зона конца уровня, размер в `LevelExitBind`, в сцене видна зелёной рамкой.
 
 ## HUD

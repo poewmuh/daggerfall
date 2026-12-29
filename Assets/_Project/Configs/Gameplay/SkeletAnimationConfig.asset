@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Gameplay.Feedback.AgentAnimationConfig
   _controller: {fileID: 9100000, guid: ae1d96375cda4fe48ad74ef6032e4f82, type: 2}
   _blendDuration: 0.1
-  _turnDegreesPerSecond: 0
+  _turnDegreesPerSecond: 360
   _idleState: Base Layer.Idle
   _walkState: Base Layer.Walk
   _attackState: Base Layer.Attack

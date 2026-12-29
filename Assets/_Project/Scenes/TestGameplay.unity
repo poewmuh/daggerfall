@@ -93,7 +93,7 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 112000004, guid: c4a6bf546c93f444fa236c46b1a7dc9b, type: 2}
+  m_LightingDataAsset: {fileID: 112000004, guid: 64aeee771e73dba468fe3caebccca426, type: 2}
   m_LightingSettings: {fileID: 4890085278179872738, guid: b05f8fa2b3c30ab4eb2dee2f8919177b, type: 2}
 --- !u!196 &4
 NavMeshSettings:
@@ -381,7 +381,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a81827ae18b21044a018cb678d3d971, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Gameplay.Feedback.Binds.AgentAnimationBind
   _animator: {fileID: 1945507566}
 --- !u!114 &1256501998
@@ -394,7 +394,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 991e30e7661a4b66bcad900249f70ec1, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Gameplay.Movement.Binds.RigidbodyBind
   _rigidbody: {fileID: 1256502002}
 --- !u!114 &1256501999
@@ -407,7 +407,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8f9191a7a21a4845be5a0bce8e388bfe, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Gameplay.Spawn.AgentAuthoring
   _config: {fileID: 11400000, guid: 451e3c2faf9f4f969add4d899852175a, type: 2}
 --- !u!114 &1256502000
@@ -420,7 +420,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b8a2234ffcfa4bd0b45ff9610e3c2939, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Gameplay.View.EntityInitializer
 --- !u!136 &1256502001
 CapsuleCollider:

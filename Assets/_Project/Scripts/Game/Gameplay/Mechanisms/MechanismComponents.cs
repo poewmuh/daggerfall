@@ -54,6 +54,16 @@ namespace Game.Gameplay.Mechanisms
 
 	public struct SecretWallLowered : IComponent { }
 
+	public struct MovingPlatform : IComponent
+	{
+		public Transform Platform;
+		public Pose LoweredPose;
+		public Pose RaisedPose;
+		public float Duration;
+	}
+
+	public struct PlatformRaised : IComponent { }
+
 	public struct PoseMotion : IComponent
 	{
 		public Transform Target;

@@ -29,6 +29,7 @@ namespace Game.Gameplay.Mechanisms
 
 			group.AddSystem(new SecretWallSoundSystem(audioSystem));
 			group.AddSystem(new SecretWallSystem());
+			group.AddSystem(new MovingPlatformSystem());
 			group.AddSystem(new PoseMotionSystem());
 
 			return group;
